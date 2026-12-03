@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import Animated, { runOnJS, SlideInRight, SlideOutRight } from 'react-native-reanimated';
 import PropTypes from 'prop-types';
 import { ActivityIndicator, FlatList, Modal, Pressable, Text, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
@@ -15,15 +16,20 @@ export default function List({
     error,
 }) {
     const [selectedName, setSelectedName] = useState(null);
+    const [isModalContentVisible, setIsModalContentVisible] = useState(false);
     const swipeableRefs = useRef(new Map());
     const openSwipeable = useRef(null);
+
+    const finishModalClose = () => {
+        setSelectedName(null);
+    };
 
     const closeModal = () => {
         if (openSwipeable.current) {
             openSwipeable.current.close();
             openSwipeable.current = null;
         }
-        setSelectedName(null);
+        setIsModalContentVisible(false);
     };
 
     return (
@@ -54,6 +60,7 @@ export default function List({
                         onSwipeableOpen={() => {
                             openSwipeable.current = swipeableRefs.current.get(item.key);
                             setSelectedName(item.value);
+                            setIsModalContentVisible(true);
                         }}
                     >
                         <Text style={styles.listItem}>{item.value}</Text>
@@ -63,21 +70,31 @@ export default function List({
             <Modal
                 visible={selectedName !== null}
                 transparent
-                animationType="fade"
+                animationType="none"
                 onRequestClose={closeModal}
             >
-                <View style={styles.modalOverlay}>
-                    <View style={styles.modalContent}>
-                        <Text style={styles.modalTitle}>{selectedName}</Text>
-                        <Pressable
-                            accessibilityRole="button"
-                            onPress={closeModal}
-                            style={styles.modalClose}
+                <Animated.View style={styles.modalOverlay}>
+                    {isModalContentVisible && (
+                        <Animated.View
+                            style={styles.modalContent}
+                            entering={SlideInRight}
+                            exiting={SlideOutRight.withCallback((finished) => {
+                                if (finished) {
+                                    runOnJS(finishModalClose)();
+                                }
+                            })}
                         >
-                            <Text style={styles.modalCloseText}>Close</Text>
-                        </Pressable>
-                    </View>
-                </View>
+                            <Text style={styles.modalTitle}>{selectedName}</Text>
+                            <Pressable
+                                accessibilityRole="button"
+                                onPress={closeModal}
+                                style={styles.modalClose}
+                            >
+                                <Text style={styles.modalCloseText}>Close</Text>
+                            </Pressable>
+                        </Animated.View>
+                    )}
+                </Animated.View>
             </Modal>
         </View>
     );
