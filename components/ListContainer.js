@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import List from "./List";
 
-export default function ListContainer({ loadItems }) {
+export default function ListContainer({ loadItems, imageUri, imageDescription }) {
   const [asc, setAsc] = useState(true);
   const [filter, setFilter] = useState("");
   const [items, setItems] = useState([]);
@@ -46,6 +46,8 @@ export default function ListContainer({ loadItems }) {
       asc={asc}
       loading={loading}
       error={error}
+      imageUri={imageUri}
+      imageDescription={imageDescription}
       onFilter={setFilter}
       onSort={() => setAsc((currentAsc) => !currentAsc)}
     />

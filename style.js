@@ -14,6 +14,23 @@ const styles = StyleSheet.create({
       paddingTop: 40,
       
     },
+    screenImageContainer: {
+      height: 180,
+      justifyContent: "center",
+      backgroundColor: "#111827",
+    },
+    screenImage: {
+      width: "100%",
+      height: "100%",
+    },
+    imageLoading: {
+      position: "absolute",
+      alignSelf: "center",
+    },
+    imageError: {
+      color: "white",
+      textAlign: "center",
+    },
     listItem: {
       margin: 5,
       padding: 5,

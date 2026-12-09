@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import Animated, { runOnJS, SlideInRight, SlideOutRight } from 'react-native-reanimated';
 import PropTypes from 'prop-types';
-import { ActivityIndicator, FlatList, Modal, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Image, Modal, Pressable, Text, View } from 'react-native';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import styles from '../style';
 import ListControls from "./ListControl";
@@ -14,9 +14,13 @@ export default function List({
     asc,
     loading,
     error,
+    imageUri,
+    imageDescription,
 }) {
     const [selectedName, setSelectedName] = useState(null);
     const [isModalContentVisible, setIsModalContentVisible] = useState(false);
+    const [imageLoading, setImageLoading] = useState(true);
+    const [imageError, setImageError] = useState(false);
     const swipeableRefs = useRef(new Map());
     const openSwipeable = useRef(null);
 
@@ -38,6 +42,25 @@ export default function List({
                 data={data}
                 ListHeaderComponent={
                     <>
+                        <View style={styles.screenImageContainer}>
+                            {!imageError && (
+                                <Image
+                                    source={{ uri: imageUri }}
+                                    style={styles.screenImage}
+                                    resizeMode="cover"
+                                    accessibilityLabel={imageDescription}
+                                    onLoad={() => setImageLoading(false)}
+                                    onError={() => {
+                                        setImageError(true);
+                                        setImageLoading(false);
+                                    }}
+                                />
+                            )}
+                            {imageLoading && !imageError && (
+                                <ActivityIndicator style={styles.imageLoading} />
+                            )}
+                            {imageError && <Text style={styles.imageError}>Unable to load image</Text>}
+                        </View>
                         <Text style={styles.swipeInstruction}>
                             Swipe an item to see information
                         </Text>
