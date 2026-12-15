@@ -7,6 +7,7 @@ const styles = StyleSheet.create({
       justifyContent: 'center',
       minHeight: 32,
       paddingHorizontal: 12,
+      marginTop: 40
     },
     connectionStatusConnected: {
       backgroundColor: '#166534',
