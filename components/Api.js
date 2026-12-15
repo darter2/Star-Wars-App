@@ -1,5 +1,8 @@
 const API_BASE_URL = "https://www.swapi.tech/api";
 
+
+
+
 async function fetchCollection(path, getName, isPaginated) {
   let url = `${API_BASE_URL}/${path}`;
   const names = [];

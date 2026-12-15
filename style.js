@@ -2,6 +2,26 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
+    connectionStatus: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: 32,
+      paddingHorizontal: 12,
+    },
+    connectionStatusConnected: {
+      backgroundColor: '#166534',
+    },
+    connectionStatusDisconnected: {
+      backgroundColor: '#991b1b',
+    },
+    connectionStatusChecking: {
+      backgroundColor: '#374151',
+    },
+    connectionStatusText: {
+      color: 'white',
+      fontSize: 14,
+      fontWeight: '600',
+    },
     container: {
     flex: 1,
     backgroundColor: '#fff',
